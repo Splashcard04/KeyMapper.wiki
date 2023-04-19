@@ -36,4 +36,6 @@ irm https://deno.land/install.ps1 | iex
 ```
 **MacOS and Linux**
 ```powershell
-curl -fsSL https://deno.land/x/install/install.sh | sh```
+curl -fsSL https://deno.land/x/install/install.sh | sh
+```
+
