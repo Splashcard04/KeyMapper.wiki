@@ -20,7 +20,7 @@ new Note({
    animateDissolve: [
       [0, 0], [1, 0.3]
    ],
-   scale: [3, 3, 3]
+   scale: [3, 3, 3],
    animateColor: [
       [0, 0, 0, 0], [1, 0, 1, 1]
    ]
