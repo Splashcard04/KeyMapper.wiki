@@ -120,5 +120,31 @@ new noteBuilder(0) //1st arg is time
 .animateScale([ //sets scale animation
    [1, 1, 1, 0], [1, 1, 1, 0.3], [5, 5, 5, 1]
 ])
-.push() //push the note to the difficulty
+.push(); //push the note to the difficulty
+```
+
+## Wall Builder
+```ts
+new wallBuilder(0, 10) //time, duration
+.color([0, 1, 1, 3]) //set the chroma color
+.track("WallTrack") //set the track value
+.animateDissolve([ //animate the wall's dissolve animation
+   [0, 0], [0.5, 0.2], [1, 0.6, "easeStep"]
+])
+.animateScale([ //animate the wall's scale
+   [0.01, 10, 100, 0], [1, 1, 1, 1, "easeOutBounce"]
+])
+.push();
+```
+## Bomb Builer
+```ts
+new bombBuilder(16) //time
+.scale([10, 0.01, 10])
+.rotation([ //set the static rotation
+   [r(0, 180), r(0, 90), r(0, 180)] //'r()' is Keymappers random function
+])
+.animateDefinitePosition([
+   [r(-50, 50), r(-50, 100), r(-10, 100), 0], [r(-50, 50), r(-50, 100), r(-10, 100), 1, "easeOutBack"]
+])
+.push();
 ```
