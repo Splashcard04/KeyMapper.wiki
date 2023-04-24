@@ -47,6 +47,7 @@ With that done, we are on to the last step.  Open up VSC and navigate to the ext
 Click `install` on the one with a little blue check on it.  After this is installed press `Ctrl + Shift + p` and search for `Deno: Initialize Workspace Configuration`, click on it and accept everything. 
 
 With that done, we can now start scripting
+_____
 ## Start Scripting
 We can begin scripting by creating an empty `script.ts` file.  In it we will write the code for our map, you will first need to import KeyMapper from deno.  There are 2 ways of doing this
 ```ts
@@ -62,6 +63,7 @@ You can add to the imports list like this
 ```ts
 import { Map, noteBuilder, modelBuilder, adjustFog } from 'https://deno.land/x/keymapper/src/main.ts'
 ```
+___
 ## Map Class
 In order to begin mapping, we will need the `Map` class imported, you can initialize a map like this
 ```ts
@@ -106,7 +108,7 @@ map.config({
 | `mapSubName`      | `string`      | set the map's sub-name                                                                                            |
 
 With our map initialized, we can now start creating!  The rest of the docs are here as a reference for you to find classes and learn about them as well as how to use them!
-
+___
 # Builders
 The 'builder' classes are all of the classes which use multiple methods to construct their object
 ## Note Builder
@@ -148,3 +150,36 @@ new bombBuilder(16) //time
 ])
 .push();
 ```
+___
+## Utility Functions
+| Alias             | Functionality                                                                  | Example                                                   |
+|-------------------|--------------------------------------------------------------------------------|-----------------------------------------------------------|
+| `r()`             | Generates a random number between 2 points                                     | `r(-10, 10)`                                              |
+| `exportZip()`     | Export a zip of your map with selected difficulties to include in the zip      | `exportZip(["ExpertPlusStandard", "ExpertPlusLawless"])`  |
+| `rgb()`           | Returns a beat saber compatible color based on 0-255 rgb color values          | `rgb(255, 0, 110)`                                        |
+| `adjustFog()`     | Animate fog between 2 time points (time, duration)                             | `adjustFog(0, 10, x => { x.animateAttenuation([0]) })`    |
+| `notesBetween()`  | Apply data to notes between 2 time points (time, timeEnd)                      | `notesBetween(0, 20, n => { n.track('track') })`          |
+| `bombsBetween()`  | Apply data to bombs between 2 time points (time, timeEnd)                      | `bombsBetween(10, 15, b => { b.color([0, 10, 10, 1]) })`  |
+| `chainsBetween()` | Apply data to chains between 2 time points (time, timeEnd)                     | `chainsBetween(100, 120, c => { c.track('chainTrack') })` |
+| `arcsBetween()`   | Apply data to arcs between 2 time points (time, timeEnd)                       | `arcsBetween(0, 13, a => { a.color([1, 1, 0, 2]) })`      |
+| `wallsBetween()`  | Apply data to walls between 2 time points (time, timeEnd)                      | `wallsBetween(12, 18, w => { w.track('IDKTRACK') })`      |
+| `allBetween()`    | Apply data to **Notes, Chains and Arcs** between 2 time points (time, timeEnd) | `allBetween(0, 18, x => { x.njs(15) })                    |
+___
+## MapKey
+KeyMapper has [MapKey]() built in, meaning you have access to many utility classes, in both syntaxes!
+### Builders
+#### Despawner
+```ts
+new Despawner('Contains', [
+   "Waterfall",
+   "Sun"
+]).push()
+```
+`Despawner` will take an optional lookup method (defaults to "Contains") as well as an optional array of IDs (defaults to ["Environment"]) and move them to `position: [-9999, -9999, -9999]`, meaning that the objects you despawn will still be usable in your map if you duplicate them.
+##### Methods
+| Alias                | Params                    | Functionality                                                     | Example                                               |
+|----------------------|---------------------------|-------------------------------------------------------------------|-------------------------------------------------------|
+| `.hardDespawn()`     | `ids: string[]`           | Set all selected environment IDs to `active: false`               | `.hardDespawn(["Sun"])`                               |
+| `.resore()`          | `ids: string[]`           | Restore all selected from being despawned (`position: [0, 0, 0]`) | `.restore(["Waterfall"])`                             |
+| `.advancedDespawn()` | `ids: [string, lookup][]` | Despawn all selected using an individual id and lookup method     | ```.advancedDespawn([    ["Waterfall$", "Regex"] ])``` |
+| `.push()`            | `void`                    | Push all despawned environment peices to the difficulty file      | `.push()`                                             |
