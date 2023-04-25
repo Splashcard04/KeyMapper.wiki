@@ -1,7 +1,7 @@
 # KeyMapper
 Welcome to KeyMapper!  This is a [Deno](https://deno.land) [TS](https://www.typescriptlang.org) library meant for making beat saber modcharting easier!
 Keymapper offers 2 different syntaxes for all of its classes:
-#### **The Builders**
+#### **Builders**
 ```ts
 new noteBuilder(0)
 .animateDissolve([
@@ -13,7 +13,7 @@ new noteBuilder(0)
 ])
 .push()
 ```
-#### **The Base Classes**
+#### **Base Classes**
 ```ts
 new Note({
    time: 0,
@@ -26,7 +26,7 @@ new Note({
    ]
 }).push()
 ```
-You can choose either you want, both will do the same thing in the end! With that, lets get into the docs
+You can choose either you want, both will do the same thing in the end! With that, let's get into the docs
 ________
 # Documentation
 ## Installation
@@ -44,12 +44,12 @@ _____
 ### Extension
 With that done, we are on to the last step.  Open up VSC and navigate to the extensions tab.  Search for `Deno`
 
-Click `install` on the one with a little blue check on it.  After this is installed press `Ctrl + Shift + p` and search for `Deno: Initialize Workspace Configuration`, click on it and accept everything. 
+Click `install` on the one with a little blue check on it.  After this is installed press `Ctrl + Shift + p` and search for `Deno: Initialize Workspace Configuration`, click on it, and accept everything. 
 
 With that done, we can now start scripting
 _____
 ## Start Scripting
-We can begin scripting by creating an empty `script.ts` file.  In it we will write the code for our map, you will first need to import KeyMapper from deno.  There are 2 ways of doing this
+We can begin scripting by creating an empty `script.ts` file.  In it we will write the code for our map, you will first need to import KeyMapper from Deno.  There are 2 ways of doing this
 ```ts
 //import everything (not recommended as you will have to prefix everything with 'km.' )
 import * as km from 'https://deno.land/x/keymapper/src/main.ts'
@@ -166,20 +166,47 @@ ___
 | `allBetween()`    | Apply data to **Notes, Chains and Arcs** between 2 time points (time, timeEnd) | `allBetween(0, 18, x => { x.njs(15) })                    |
 ___
 ## MapKey
-KeyMapper has [MapKey]() built in, meaning you have access to many utility classes, in both syntaxes!
-### Builders
-#### Despawner
+KeyMapper has [MapKey](https://github.com/Splashcard04/Map-Key) built in, meaning you have access to many utility classes, in both syntaxes!
+## Despawner
 ```ts
+//Builder
 new Despawner('Contains', [
    "Waterfall",
    "Sun"
-]).push()
+])
+.advancedDespawn([
+   ["Mountain$", "Regex"]
+])
+.push()
+//base class
+new Despawner({
+   lookup: "Contains",
+   ids: [
+      "Waterfall", "Sun"
+   ],
+   advancedDespawn: [
+       ["Mountain$", "Regex"]
+   ]
+}).push()
 ```
 `Despawner` will take an optional lookup method (defaults to "Contains") as well as an optional array of IDs (defaults to ["Environment"]) and move them to `position: [-9999, -9999, -9999]`, meaning that the objects you despawn will still be usable in your map if you duplicate them.
-##### Methods
-| Alias                | Params                    | Functionality                                                     | Example                                               |
-|----------------------|---------------------------|-------------------------------------------------------------------|-------------------------------------------------------|
-| `.hardDespawn()`     | `ids: string[]`           | Set all selected environment IDs to `active: false`               | `.hardDespawn(["Sun"])`                               |
-| `.resore()`          | `ids: string[]`           | Restore all selected from being despawned (`position: [0, 0, 0]`) | `.restore(["Waterfall"])`                             |
-| `.advancedDespawn()` | `ids: [string, lookup][]` | Despawn all selected using an individual id and lookup method     | ```.advancedDespawn([    ["Waterfall$", "Regex"] ])``` |
-| `.push()`            | `void`                    | Push all despawned environment peices to the difficulty file      | `.push()`                                             |
+## Player Animation
+```ts
+//Builder
+new playerAnimationBuilder(0, 10, x => {
+   x.animatePosition([
+      [0, 0, 0, 0], [0, 100, 0, 10, "easeOutElastic"]
+   ])
+}).push()
+
+//Base Class
+new playerAnimation({
+   time: 0,
+   timeEnd: 10,
+   forTrack: x => {
+      x.animatePosition([
+          [0, 0, 0, 0], [0, 100, 0, 10, "easeOutElastic"]
+      ])
+   }
+}).push()
+```
