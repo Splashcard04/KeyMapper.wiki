@@ -50,7 +50,7 @@ With that done, we can now start scripting
 _____
 ## Start Scripting
 To begin scripting, grab the `run.bat` file from releases and run it.  This will search for existing files and create necessary ones.  It will create a `script.ts` file that looks like this:
-```
+```ts
 import { Map } from 'https://deno.land/x/keymapper!0.1.0/src/main.ts'
 
 const map = new Map("ExpertPlusLawless", "ExpertPlusStandard")
@@ -68,7 +68,7 @@ This is where we will put the code for our map.
 
 You can add to the imports list like this 
 ```ts
-import { Map, noteBuilder, modelBuilder, adjustFog } from 'https://deno.land/x/keymapper/src/main.ts'
+import { Map, noteBuilder, modelBuilder, adjustFog } from 'https://deno.land/x/keymapper@0.1.0/src/main.ts'
 ```
 ___
 ## Map Class
