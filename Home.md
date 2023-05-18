@@ -49,17 +49,24 @@ Click `install` on the one with a little blue check on it.  After this is instal
 With that done, we can now start scripting
 _____
 ## Start Scripting
-We can begin scripting by creating an empty `script.ts` file.  In it we will write the code for our map, you will first need to import KeyMapper from Deno.  There are 2 ways of doing this
-```ts
-//import everything (not recommended as you will have to prefix everything with 'km.' )
-import * as km from 'https://deno.land/x/keymapper/src/main.ts'
-
-//import each class or function you need specifically
-import {  } from 'https://deno.land/x/keymapper/src/main.ts'
+To begin scripting, grab the `run.bat` file from releases and run it.  This will search for existing files and create necessary ones.  It will create a `script.ts` file that looks like this:
 ```
-for this guide, we will use the 2nd import option
+import { Map } from 'https://deno.land/x/keymapper!0.1.0/src/main.ts'
 
-You can add to the imports list like this
+const map = new Map("ExpertPlusLawless", "ExpertPlusStandard")
+
+
+
+map.config({
+   formatJsonFile: false
+})
+map.log()
+map.end()
+```
+This is where we will put the code for our map.
+
+
+You can add to the imports list like this 
 ```ts
 import { Map, noteBuilder, modelBuilder, adjustFog } from 'https://deno.land/x/keymapper/src/main.ts'
 ```
