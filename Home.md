@@ -71,35 +71,8 @@ You can add to the imports list like this
 import { Map, noteBuilder, modelBuilder, adjustFog } from 'https://deno.land/x/keymapper@0.1.0/src/main.ts'
 ```
 ___
-## Map Class
-In order to begin mapping, we will need the `Map` class imported, you can initialize a map like this
-```ts
-const map = new Map("ExpertPlusLawless", "ExpertPlusStandard") //use without '.dat' file extension
-```
-note that the 1st string will be your input file (where you should do mapping) and the 2nd will be your output (where all of the effects will show up)
 
-Now, create a few empty lines, and at the bottom of your script add
-```ts
-map.save()
-```
-this will make sure that all of the changes are written to in your difficulty
-### Map Config
-In order to apply changes to your map's info (such as song name, difficulty settings, color overrides, etc.) you can use the `config()` method
-```ts
-map.config()
-```
-In order to add to your map's config you can open this up with a set of curly braces (`{ }`) and add parameters
-```ts
-map.config({
-   colorLeft: [0, 1, 1], //sets the left envColor
-   colorRight: [1, 0, 1], //sets the right envColor
-   formatJsonFile: true, //formats the output json file to make more readable
-   requirements: [
-      "Noodle Extensions", "Chroma"
-   ]
-}) 
-```
-#### Map Config Parameters
+### Map Config Parameters
 | Parameter         | type          | Description                                                                                                       |
 |-------------------|---------------|-------------------------------------------------------------------------------------------------------------------|
 | `formatJsonFile`  | `boolean`     | format the output Json file to make it much more readable, note - turn this off to reduce file size **immensely** |
